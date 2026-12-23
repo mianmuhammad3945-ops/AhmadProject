@@ -1,0 +1,8 @@
+@model List<Product>
+@{ViewData["Title"]="Products";}<div class="d-flex justify-content-between"><h1>Products & inventory</h1><a class="btn btn-brand" asp-action="Create">Add product</a></div><partial name="_AdminNav"/>
+<table class="table align-middle"><thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr></thead><tbody>
+@foreach(var p in Model){<tr><td><img class="thumb" src="@p.ImageUrl"/></td><td><strong>@p.Name</strong></td><td>@p.Category.Name</td>
+<td>Rs @p.Price.ToString("N0")</td><td>@if(p.Stock<=5){<span class="badge text-bg-danger">@p.Stock</span>}else{@p.Stock}</td><td>@(p.IsAvailable?"Yes":"Hidden")</td>
+<td><div class="d-flex gap-1"><a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+<form asp-action="Delete" method="post" onsubmit="return confirm('Delete / hide this product?')"><input type="hidden" name="id" value="@p.Id"/><button class="btn btn-outline-danger btn-sm">Delete</button></form></div></td></tr>}
+</tbody></table>

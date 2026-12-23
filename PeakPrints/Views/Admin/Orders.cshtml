@@ -1,0 +1,8 @@
+@model List<Order>
+@{ViewData["Title"]="Admin orders";}<h1>Orders</h1><partial name="_AdminNav"/>
+<form method="get" class="d-flex gap-2 mb-3"><select name="status" class="form-select" style="max-width:220px"><option value="">All statuses</option>
+@foreach(var s in Enum.GetValues<OrderStatus>()){<option value="@s" selected="@(ViewBag.Status?.ToString()==s.ToString())">@s</option>}</select><button class="btn btn-brand">Filter</button></form>
+<table class="table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Payment</th><th>Total</th><th></th></tr></thead><tbody>
+@foreach(var o in Model){<tr><td><strong>@o.OrderNumber</strong></td><td>@(o.User.Profile?.FullName??o.User.Email)</td><td>@o.CreatedAt.ToString("dd MMM yyyy")</td>
+<td><span class="badge text-bg-dark">@o.Status</span></td><td>@o.Payment?.Status</td><td>Rs @o.Total.ToString("N0")</td>
+<td><a class="btn btn-outline-dark btn-sm" asp-action="OrderDetails" asp-route-id="@o.Id">Manage</a></td></tr>}</tbody></table>

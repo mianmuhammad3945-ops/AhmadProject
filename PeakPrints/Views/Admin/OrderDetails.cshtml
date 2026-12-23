@@ -1,0 +1,7 @@
+@model Order
+@{ViewData["Title"]="Order "+Model.OrderNumber;}<h1>Manage order</h1><partial name="_AdminNav"/>
+<p><strong>Customer:</strong> @(Model.User.Profile?.FullName) · @Model.User.Email</p><partial name="_OrderDetails" model="Model"/>
+<form asp-action="UpdateOrderStatus" method="post" class="card p-3 mt-3 d-flex flex-row gap-2"><input type="hidden" name="id" value="@Model.Id"/>
+<select name="status" class="form-select">@foreach(var s in Enum.GetValues<OrderStatus>()){<option value="@s" selected="@(Model.Status==s)">@s</option>}</select>
+<button class="btn btn-brand text-nowrap">Update status</button></form>
+<p class="small text-muted mt-2">Delivered marks Cash on Delivery as Paid. Cancelled restores stock once.</p>

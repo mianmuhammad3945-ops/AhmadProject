@@ -1,0 +1,6 @@
+@model ApplicationUser
+@{ViewData["Title"]="Customer"; var orders=(List<Order>)ViewBag.Orders;}<h1>@Model.Profile?.FullName</h1><partial name="_AdminNav"/>
+<p>@Model.Email · @Model.Profile?.PhoneNumber · @Model.Profile?.City</p><h3>Addresses</h3>
+@foreach(var a in Model.Addresses){<p>@a.Display</p>}<h3>Orders</h3>
+<table class="table"><tbody>@foreach(var o in orders){<tr><td>@o.OrderNumber</td><td>@o.Status</td><td>Rs @o.Total.ToString("N0")</td>
+<td><a asp-action="OrderDetails" asp-route-id="@o.Id">Open</a></td></tr>}</tbody></table>

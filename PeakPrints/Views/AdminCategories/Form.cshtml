@@ -1,0 +1,7 @@
+@model Category
+@{ViewData["Title"]="Category";}<div class="narrow card p-4"><h1>@(Model.Id==0?"Add":"Edit") category</h1>
+<form asp-action="Save" method="post"><input type="hidden" asp-for="Id"/>
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control"/><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control"></textarea></div>
+<button class="btn btn-brand">Save</button></form></div>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

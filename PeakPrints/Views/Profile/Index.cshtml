@@ -1,0 +1,10 @@
+@model CustomerProfile
+@{ViewData["Title"]="Profile"; var addrs=(List<Address>)ViewBag.Addresses;}
+<h1>Hello, @Model.FullName</h1><div class="row g-4"><div class="col-md-6"><div class="card p-4">
+<p><strong>Email:</strong> @Model.User.Email<br/><strong>Phone:</strong> @Model.PhoneNumber<br/><strong>City:</strong> @Model.City<br/><strong>Orders:</strong> @ViewBag.OrderCount</p>
+<div class="d-flex gap-2 flex-wrap"><a class="btn btn-brand" asp-action="Edit">Edit profile</a>
+<a class="btn btn-outline-dark" asp-action="ChangePassword">Change password</a>
+<a class="btn btn-outline-dark" asp-controller="Orders" asp-action="Index">Order history</a></div></div></div>
+<div class="col-md-6"><div class="card p-4"><h3>Delivery addresses</h3>
+@foreach(var a in addrs){<p>@a.FullName — @a.Display @(a.IsDefault?"(default)":"")</p>}
+<a class="btn btn-outline-dark" asp-action="Addresses">Manage addresses</a></div></div></div>

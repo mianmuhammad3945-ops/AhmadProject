@@ -1,0 +1,22 @@
+@model ProductDetailsViewModel
+@{ViewData["Title"]=Model.Product.Name; var p=Model.Product;}
+<div class="row g-5"><div class="col-lg-6"><img class="detail-img" src="@p.ImageUrl" alt="@p.Name"/></div>
+<div class="col-lg-6"><p class="eyebrow">@p.Category.Name</p><h1>@p.Name</h1>
+@if(Model.Reviews.Count>0){<p>★ @Model.AverageRating.ToString("0.0") (@Model.Reviews.Count reviews)</p>}
+<h3 class="price">Rs @p.Price.ToString("N0")</h3><p class="lead">@p.Description</p>
+<p><strong>Size:</strong> @p.Size<br/><strong>Finish:</strong> @p.Material<br/><strong>Availability:</strong> @(p.InStock ? $"{p.Stock} in stock" : "Sold out")<br/><strong>Delivery:</strong> Rs 500, free over Rs 15,000 · Cash on Delivery</p>
+@if(p.InStock){<form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2">
+<input type="hidden" name="productId" value="@p.Id"/><input type="number" name="quantity" value="1" min="1" max="@p.Stock" class="form-control" style="width:100px"/>
+<button class="btn btn-brand btn-lg">Add to cart</button></form>
+@if(User.Identity?.IsAuthenticated!=true){<p class="small text-muted mt-2">You will be asked to login first.</p>}}
+</div></div>
+<section class="mt-5"><h2>Reviews</h2>
+@if(Model.Reviews.Count==0){<p class="text-muted">No reviews yet.</p>}
+@foreach(var r in Model.Reviews){<div class="card p-3 mb-2"><strong>@(r.User.Profile?.FullName ?? "Customer")</strong><span>@string.Concat(Enumerable.Repeat("★",r.Rating))</span><p class="mb-1">@r.Comment</p><small class="text-muted">@r.CreatedAt.ToString("dd MMM yyyy")</small></div>}
+@if(Model.CanReview){<form asp-action="AddReview" method="post" class="card p-3 mt-4"><h4>Write your review</h4>
+<input type="hidden" name="productId" value="@p.Id"/>
+<label class="form-label">Rating</label><select name="rating" class="form-select mb-2"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+<textarea name="comment" required maxlength="600" class="form-control mb-2" placeholder="How does it feel in your home?"></textarea>
+<button class="btn btn-brand">Save review</button></form>}
+else if(User.Identity?.IsAuthenticated==true){<p class="text-muted mt-3">Reviews open after you order this piece.</p>}
+</section>

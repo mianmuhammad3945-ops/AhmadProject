@@ -1,0 +1,12 @@
+@model Address
+@{ViewData["Title"]="Address";}<div class="narrow card p-4"><h1>@(Model.Id==0?"Add":"Edit") address</h1>
+<form asp-action="SaveAddress" method="post"><input type="hidden" asp-for="Id"/>
+<div class="mb-2"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control"/><span asp-validation-for="FullName" class="text-danger"></span></div>
+<div class="mb-2"><label asp-for="PhoneNumber" class="form-label"></label><input asp-for="PhoneNumber" class="form-control"/><span asp-validation-for="PhoneNumber" class="text-danger"></span></div>
+<div class="mb-2"><label asp-for="Line1" class="form-label">House, street, area</label><input asp-for="Line1" class="form-control"/><span asp-validation-for="Line1" class="text-danger"></span></div>
+<div class="row"><div class="col-md-4 mb-2"><label asp-for="City" class="form-label"></label><input asp-for="City" class="form-control"/></div>
+<div class="col-md-4 mb-2"><label asp-for="Province" class="form-label"></label><input asp-for="Province" class="form-control"/></div>
+<div class="col-md-4 mb-2"><label asp-for="PostalCode" class="form-label"></label><input asp-for="PostalCode" class="form-control"/></div></div>
+<div class="form-check mb-3"><input asp-for="IsDefault" class="form-check-input"/><label asp-for="IsDefault" class="form-check-label">Default address</label></div>
+<button class="btn btn-brand">Save address</button></form></div>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

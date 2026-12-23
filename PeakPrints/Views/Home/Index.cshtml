@@ -1,0 +1,14 @@
+@model List<Product>
+@{ViewData["Title"]="Home"; var cats=(List<Category>)ViewBag.Categories;}
+<section class="hero"><div class="row align-items-center g-5"><div class="col-lg-6">
+<p class="eyebrow">Mountain · Nature · Silhouette</p><h1>Walls that feel<br/><em>closer to the peaks.</em></h1>
+<p class="lead">Framed and unframed mountain and nature prints in sizes for every wall — delivered to your door, paid for when they arrive.</p>
+<a class="btn btn-brand btn-lg" asp-controller="Products" asp-action="Index">Shop the collection</a>
+<div class="hero-points"><span>Cash on Delivery</span><span>7-day easy returns</span><span>Local makers</span></div></div>
+<div class="col-lg-6"><img class="hero-img" src="/images/products/sunset-ridges.jpg" alt="Framed mountain sunset print"/></div></div></section>
+<section class="py-5"><div class="d-flex justify-content-between"><h2>Shop by collection</h2></div><div class="row g-3">
+@foreach(var c in cats){<div class="col-md-3"><a class="room-card" asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id"><h4>@c.Name</h4><p>@c.Description</p><span>Explore →</span></a></div>}
+</div></section>
+<section class="pb-5"><p class="eyebrow">Customer favourites</p><h2 class="mb-4">Featured prints</h2>
+<div class="row g-4">@foreach(var p in Model){<partial name="_ProductCard" model="p"/>}</div></section>
+<section class="story-band"><h2>Printed carefully. Priced honestly.</h2><p>Every print is checked before packing, framed prints arrive ready to hang, and every price is in clear PKR — no surprises at checkout.</p></section>

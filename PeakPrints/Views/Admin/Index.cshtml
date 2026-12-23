@@ -1,0 +1,8 @@
+@model DashboardViewModel
+@{ViewData["Title"]="Admin dashboard";}<h1>Admin dashboard</h1><partial name="_AdminNav"/>
+<div class="row g-3">
+@foreach(var x in new[]{("Customers",Model.Customers.ToString()),("Products",Model.Products.ToString()),("Orders",Model.Orders.ToString()),("Pending orders",Model.PendingOrders.ToString()),("Low stock (≤5)",Model.LowStock.ToString()),("Total sales","Rs "+Model.TotalSales.ToString("N0"))}){
+<div class="col-md-4 col-lg-2"><div class="stat"><small>@x.Item1</small><strong>@x.Item2</strong></div></div>}
+</div><h3 class="mt-5">Recent orders</h3><table class="table"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>
+@foreach(var o in Model.RecentOrders){<tr><td>@o.OrderNumber</td><td>@(o.User.Profile?.FullName??o.User.Email)</td><td>@o.Status</td><td>Rs @o.Total.ToString("N0")</td>
+<td><a asp-action="OrderDetails" asp-route-id="@o.Id">Open</a></td></tr>}</tbody></table>

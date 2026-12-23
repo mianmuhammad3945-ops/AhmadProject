@@ -1,0 +1,8 @@
+@model Order
+@{ViewData["Title"]="Order "+Model.OrderNumber;}<h1>Order details</h1>
+<ol class="status-track">@foreach(var s in new[]{OrderStatus.Pending,OrderStatus.Confirmed,OrderStatus.Processing,OrderStatus.Shipped,OrderStatus.Delivered}){
+<li class="@(Model.Status!=OrderStatus.Cancelled && (int)Model.Status>=(int)s ? "done":"")">@s</li>}</ol>
+@if(Model.Status==OrderStatus.Cancelled){<div class="alert alert-danger">This order was cancelled.</div>}
+<partial name="_OrderDetails" model="Model"/>
+@if(Model.Status==OrderStatus.Pending||Model.Status==OrderStatus.Confirmed){
+<form asp-action="Cancel" method="post" class="mt-3" onsubmit="return confirm('Cancel this order?')"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-outline-danger">Cancel order</button></form>}

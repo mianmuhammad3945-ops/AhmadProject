@@ -1,0 +1,2 @@
+@model Order
+@{ViewData["Title"]="Order placed";}<div class="text-center py-4"><p class="eyebrow">Shukriya</p><h1>Your order is placed</h1><p class="lead">Order <strong>@Model.OrderNumber</strong> · Pay <strong>Rs @Model.Total.ToString("N0")</strong> in cash on delivery.</p></div><partial name="_OrderDetails" model="Model"/>

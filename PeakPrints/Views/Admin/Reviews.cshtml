@@ -1,0 +1,6 @@
+@model List<Review>
+@{ViewData["Title"]="Reviews";}<h1>Review moderation</h1><partial name="_AdminNav"/>
+<table class="table"><thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td>@r.Product.Name</td><td>@(r.User.Profile?.FullName??r.User.Email)</td><td>@r.Rating ★</td><td>@r.Comment</td><td>@(r.IsHidden?"Hidden":"Visible")</td>
+<td class="d-flex gap-1"><form asp-action="ToggleReviewHidden" method="post"><input type="hidden" name="id" value="@r.Id"/><button class="btn btn-outline-secondary btn-sm">@(r.IsHidden?"Unhide":"Hide")</button></form><form asp-action="DeleteReview" method="post" onsubmit="return confirm('Remove review?')"><input type="hidden" name="id" value="@r.Id"/><button class="btn btn-outline-danger btn-sm">Delete</button></form></td></tr>}
+</tbody></table>

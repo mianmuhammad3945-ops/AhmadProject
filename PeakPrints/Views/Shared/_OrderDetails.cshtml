@@ -1,0 +1,11 @@
+@model Order
+<div class="card p-4"><div class="d-flex justify-content-between flex-wrap"><div><h3>@Model.OrderNumber</h3>
+<p class="text-muted">Placed @Model.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</p></div>
+<span class="badge text-bg-dark align-self-start fs-6">@Model.Status</span></div>
+<p><strong>Deliver to:</strong> @Model.Address.FullName, @Model.Address.Display · @Model.Address.PhoneNumber<br/>
+<strong>Payment:</strong> @Model.Payment?.Method — @Model.Payment?.Status</p>
+<table class="table"><thead><tr><th>Piece</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>
+@foreach(var i in Model.Items){<tr><td>@i.ProductName</td><td>@i.Quantity</td><td>Rs @i.UnitPrice.ToString("N0")</td><td>Rs @((i.UnitPrice*i.Quantity).ToString("N0"))</td></tr>}
+</tbody></table><div class="text-end"><div>Subtotal: Rs @Model.Subtotal.ToString("N0")</div>
+<div>Delivery: @(Model.DeliveryFee==0?"Free":"Rs "+Model.DeliveryFee.ToString("N0"))</div>
+<div class="fs-5"><strong>Total: Rs @Model.Total.ToString("N0")</strong></div></div></div>

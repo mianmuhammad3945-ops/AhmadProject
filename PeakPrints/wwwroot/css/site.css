@@ -1,0 +1,18 @@
+:root{--ink:#17242e;--clay:#c96f2e;--cream:#eef2f0;--sage:#3f6b5c;--line:#d7e0dc}
+body{background:#f7f9f8;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+h1,h2,h3{letter-spacing:-.02em}.topbar{background:var(--ink);color:#f3e7d3;text-align:center;padding:.45rem;font-size:.85rem;letter-spacing:.06em}
+.mainnav{background:rgba(251,248,242,.96);border-bottom:1px solid var(--line)}.brand{font-size:1.35rem;letter-spacing:.18em;font-weight:700;color:var(--ink)}
+.brand span{color:var(--clay);font-weight:400}.btn-brand{background:var(--clay);border-color:var(--clay);color:white}.btn-brand:hover{background:#8f4d30;color:white}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;color:var(--clay);font-weight:700}
+.hero{background:linear-gradient(120deg,var(--cream),#dce8e2);border-radius:28px;padding:3.5rem;margin-top:1rem}
+.hero h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.02}.hero em{color:var(--clay)}
+.hero-img,.detail-img{width:100%;border-radius:22px;box-shadow:0 24px 60px rgba(80,50,25,.18)}
+.hero-points{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;font-size:.9rem}.hero-points span:before{content:'✓ ';color:var(--sage);font-weight:bold}
+.room-card{display:block;height:100%;background:white;border:1px solid var(--line);border-radius:18px;padding:1.4rem;color:var(--ink);text-decoration:none}
+.room-card:hover{border-color:var(--clay);transform:translateY(-2px)}.product-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
+.product-card img{aspect-ratio:4/3;object-fit:cover;width:100%}.story-band{background:var(--ink);color:#f7ead8;border-radius:24px;padding:3rem;text-align:center}
+.narrow{max-width:640px;margin:2rem auto}.thumb{width:72px;height:54px;object-fit:cover;border-radius:8px}.price{color:var(--clay)}
+.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:1rem;height:100%}.stat small{display:block;color:#776}.stat strong{font-size:1.25rem}
+.status-track{display:flex;gap:.5rem;list-style:none;padding:0;flex-wrap:wrap}.status-track li{padding:.5rem .9rem;border:1px solid var(--line);border-radius:99px;background:white}
+.status-track li.done{background:var(--sage);color:white}footer{background:#e3ebe7;margin-top:4rem;padding:3rem 0}footer a{color:var(--ink)}
+.card{border-color:var(--line);border-radius:18px}

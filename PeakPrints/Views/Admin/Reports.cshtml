@@ -1,0 +1,10 @@
+@model ReportsViewModel
+@{ViewData["Title"]="Reports";}<h1>Reports</h1><partial name="_AdminNav"/>
+<div class="row g-3 mb-4"><div class="col-md-4"><div class="stat"><small>Sales (non-cancelled)</small><strong>Rs @Model.TotalSales.ToString("N0")</strong></div></div>
+<div class="col-md-4"><div class="stat"><small>Total orders</small><strong>@Model.TotalOrders</strong></div></div>
+<div class="col-md-4"><div class="stat"><small>Average order</small><strong>Rs @Model.AverageOrder.ToString("N0")</strong></div></div></div>
+<div class="row"><div class="col-lg-7"><h3>Product-wise sales</h3><table class="table"><thead><tr><th>Product</th><th>Qty sold</th><th>Revenue</th></tr></thead><tbody>
+@foreach(var r in Model.ProductSales){<tr><td>@r.Product</td><td>@r.Quantity</td><td>Rs @r.Revenue.ToString("N0")</td></tr>}</tbody></table></div>
+<div class="col-lg-5"><h3>Order status report</h3><table class="table"><thead><tr><th>Status</th><th>Orders</th><th>Value</th></tr></thead><tbody>
+@foreach(var r in Model.Statuses){<tr><td>@r.Status</td><td>@r.Count</td><td>Rs @r.Value.ToString("N0")</td></tr>}</tbody></table></div></div>
+<h3>Recent orders</h3><table class="table"><tbody>@foreach(var o in Model.RecentOrders){<tr><td>@o.OrderNumber</td><td>@o.CreatedAt.ToString("dd MMM yyyy")</td><td>@o.Status</td><td>Rs @o.Total.ToString("N0")</td></tr>}</tbody></table>
